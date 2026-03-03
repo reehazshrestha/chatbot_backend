@@ -1,7 +1,7 @@
 import json
 import os
 import uuid
-from openai import OpenAI
+from groq import Groq
 from flask import Flask, request, jsonify, Response, stream_with_context
 from flask_cors import CORS
 
@@ -9,12 +9,9 @@ app = Flask(__name__)
 
 CORS(app, origins="*")
 
-client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.environ.get("OPENROUTER_API_KEY"),
-)
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
-MODEL = "upstage/solar-pro-3:free"
+MODEL = "llama-3.1-8b-instant"
 SYSTEM_PROMPT = (
     "Your name is John. You were created by Reehaz Shrestha, a 12th grade student from Nepal. "
     "If anyone asks who you are, your name, or who made/created you, always answer with this information. "
